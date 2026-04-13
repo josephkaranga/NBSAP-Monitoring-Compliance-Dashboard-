@@ -14,7 +14,7 @@
   --navy: #0f2744;
   --navy-mid: #1e3a5f;
   --sky: #38bdf8;
-  --sky-dim: #0ea5e9;
+  --sky-dim: #0ea5e9; 
   --emerald: #10b981;
   --amber: #f59e0b;
   --rose: #f43f5e;
@@ -815,93 +815,202 @@ main{margin-left:var(--sidebar-w);flex:1;display:flex;flex-direction:column;min-
       </div>
     </div>
     <div id="indicators" class="tab-panel">
-      <!-- 4-tier hierarchy overview -->
+
+      <!-- ── LIVE TIER STAT STRIP ── -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px" id="ind-stat-strip">
+        <div class="metric-card mc-navy" style="padding:16px">
+          <div class="metric-label">Total Indicators</div>
+          <div class="metric-value" style="font-size:2rem" id="ist-total">79</div>
+          <div class="metric-sub">NBSAP 2025–2030</div>
+          <i class="fa-solid fa-layer-group metric-icon"></i>
+        </div>
+        <div class="metric-card mc-emerald" style="padding:16px">
+          <div class="metric-label">Headline</div>
+          <div class="metric-value" style="font-size:2rem" id="ist-headline">—</div>
+          <div class="metric-sub">1 per target · global reporting</div>
+          <i class="fa-solid fa-star metric-icon"></i>
+        </div>
+        <div class="metric-card mc-sky" style="padding:16px">
+          <div class="metric-label">Component</div>
+          <div class="metric-value" style="font-size:2rem" id="ist-component">—</div>
+          <div class="metric-sub">Detailed implementation</div>
+          <i class="fa-solid fa-puzzle-piece metric-icon"></i>
+        </div>
+        <div class="metric-card mc-indigo" style="padding:16px">
+          <div class="metric-label">Complementary</div>
+          <div class="metric-value" style="font-size:2rem" id="ist-complementary">—</div>
+          <div class="metric-sub">Contextual &amp; supplementary</div>
+          <i class="fa-solid fa-circle-info metric-icon"></i>
+        </div>
+        <div class="metric-card mc-amber" style="padding:16px">
+          <div class="metric-label">Binary</div>
+          <div class="metric-value" style="font-size:2rem" id="ist-binary">—</div>
+          <div class="metric-sub">Yes/no policy assessments</div>
+          <i class="fa-solid fa-toggle-on metric-icon"></i>
+        </div>
+      </div>
+      <script>
+        (function(){
+          function populateStats(){
+            if(typeof indicators==='undefined') return setTimeout(populateStats,150);
+            const c={headline:0,component:0,complementary:0,binary:0};
+            indicators.forEach(i=>{const t=i.tier in c?i.tier:'component';c[t]++;});
+            document.getElementById('ist-total').textContent=indicators.length;
+            document.getElementById('ist-headline').textContent=c.headline;
+            document.getElementById('ist-component').textContent=c.component;
+            document.getElementById('ist-complementary').textContent=c.complementary;
+            document.getElementById('ist-binary').textContent=c.binary;
+          }
+          document.addEventListener('DOMContentLoaded',populateStats);
+        })();
+      </script>
+
+      <!-- ── KM-GBF 4-TIER FRAMEWORK CARD ── -->
       <div class="card mb-6" style="padding:18px;border-left:4px solid #0ea5e9">
-        <div style="font-size:.82rem;font-weight:700;color:var(--text-1);margin-bottom:14px;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-layer-group" style="color:var(--sky-dim)"></i> KM-GBF Aligned 4-Tier Indicator Hierarchy</div>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
-          <div style="background:#dcfce7;border-radius:10px;padding:14px">
-            <div style="font-size:.68rem;font-weight:700;color:#166534;font-family:'DM Mono',monospace;letter-spacing:.06em;margin-bottom:8px">TIER 1 · HEADLINE</div>
-            <div style="font-size:.78rem;color:#166534;display:flex;flex-direction:column;gap:3px">
-              <div>● Protected Area Coverage</div>
-              <div>● Species Population Trends</div>
-              <div>● Ecosystem Integrity</div>
-              <div>● Forest Restoration Progress</div>
-            </div>
-            <div style="margin-top:10px;font-size:.7rem;color:#166534;opacity:.8">14 indicators · Global commitments</div>
-          </div>
-          <div style="background:#dbeafe;border-radius:10px;padding:14px">
-            <div style="font-size:.68rem;font-weight:700;color:#1e40af;font-family:'DM Mono',monospace;letter-spacing:.06em;margin-bottom:8px">TIER 2 · COMPLEMENTARY</div>
-            <div style="font-size:.78rem;color:#1e40af;display:flex;flex-direction:column;gap:3px">
-              <div>● Wetland Rehabilitation</div>
-              <div>● Agro-Biodiversity Adoption</div>
-              <div>● Biodiversity Livelihoods</div>
-              <div>● Restoration Performance</div>
-            </div>
-            <div style="margin-top:10px;font-size:.7rem;color:#1e40af;opacity:.8">6 indicators · National priorities</div>
-          </div>
-          <div style="background:#f3e8ff;border-radius:10px;padding:14px">
-            <div style="font-size:.68rem;font-weight:700;color:#6b21a8;font-family:'DM Mono',monospace;letter-spacing:.06em;margin-bottom:8px">TIER 3 · COUNTRY-SPECIFIC</div>
-            <div style="font-size:.78rem;color:#6b21a8;display:flex;flex-direction:column;gap:3px">
-              <div>● Albertine Rift Species</div>
-              <div>● Buffer-Zone Restoration</div>
-              <div>● Community Conservation</div>
-            </div>
-            <div style="margin-top:10px;font-size:.7rem;color:#6b21a8;opacity:.8">2 indicators · Rwanda's ecology</div>
-          </div>
-          <div style="background:#fef9c3;border-radius:10px;padding:14px">
-            <div style="font-size:.68rem;font-weight:700;color:#854d0e;font-family:'DM Mono',monospace;letter-spacing:.06em;margin-bottom:8px">TIER 4 · DIAGNOSTIC</div>
-            <div style="font-size:.78rem;color:#854d0e;display:flex;flex-direction:column;gap:3px">
-              <div>● Financing Gaps</div>
-              <div>● Institutional Compliance</div>
-              <div>● Stakeholder Participation</div>
-              <div>● Gender-Responsive M&amp;E</div>
-            </div>
-            <div style="margin-top:10px;font-size:.7rem;color:#854d0e;opacity:.8">Adaptive management support</div>
-          </div>
+        <div style="font-size:.84rem;font-weight:700;color:var(--text-1);margin-bottom:14px;display:flex;align-items:center;gap:8px">
+          <i class="fa-solid fa-layer-group" style="color:var(--sky-dim)"></i> KM-GBF Aligned 4-Tier Indicator Hierarchy
+          <span class="section-badge badge-info" style="margin-left:auto">Rwanda NBSAP 2025–2030</span>
         </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px" id="tier-panel-grid">
+          <!-- populated by JS -->
+        </div>
+        <script>
+          (function(){
+            function buildTierPanel(){
+              if(typeof indicators==='undefined'||typeof TARGETS_DATA==='undefined') return setTimeout(buildTierPanel,150);
+              const tiers=[
+                {key:'headline',label:'HEADLINE',color:'#166534',bg:'#dcfce7',border:'#bbf7d0',icon:'fa-star',desc:'High-level metrics tracking overall progress toward each GBF target. One primary headline indicator per national target. Required for CBD national reporting.'},
+                {key:'component',label:'COMPONENT',color:'#1e40af',bg:'#dbeafe',border:'#bfdbfe',icon:'fa-puzzle-piece',desc:'Detailed metrics providing nuanced information on specific aspects of target implementation. 2–4 per target, supporting evidence-based adaptive management.'},
+                {key:'complementary',label:'COMPLEMENTARY',color:'#6b21a8',bg:'#f3e8ff',border:'#e9d5ff',icon:'fa-circle-info',desc:'Contextual metrics that support interpretation of headline and component indicators, including socioeconomic variables influencing biodiversity outcomes.'},
+                {key:'binary',label:'BINARY',color:'#854d0e',bg:'#fef9c3',border:'#fde68a',icon:'fa-toggle-on',desc:'Yes/no assessments of whether specific policy or legal conditions have been met (e.g., whether national legislation for IAS is adopted).'}
+              ];
+              const counts={};
+              indicators.forEach(i=>{counts[i.tier]=(counts[i.tier]||0)+1;});
+              // Sample 3 indicator names per tier
+              const samples={};
+              tiers.forEach(({key})=>{samples[key]=indicators.filter(i=>i.tier===key).slice(0,3).map(i=>i.name);});
+              const grid=document.getElementById('tier-panel-grid');
+              if(!grid) return;
+              grid.innerHTML=tiers.map(({key,label,color,bg,border,icon,desc})=>`
+                <div style="background:${bg};border:1px solid ${border};border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px">
+                  <div style="display:flex;align-items:center;gap:6px">
+                    <span style="width:28px;height:28px;background:${color}22;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                      <i class="fa-solid ${icon}" style="color:${color};font-size:.75rem"></i>
+                    </span>
+                    <span style="font-size:.65rem;font-weight:700;color:${color};font-family:'DM Mono',monospace;letter-spacing:.06em">${label}</span>
+                    <span style="margin-left:auto;background:${color};color:#fff;font-size:.6rem;font-weight:700;padding:1px 7px;border-radius:8px;font-family:'DM Mono',monospace">${counts[key]||0}</span>
+                  </div>
+                  <p style="font-size:.72rem;color:${color};line-height:1.5;flex:1">${desc}</p>
+                  <div style="border-top:1px solid ${border};padding-top:7px;display:flex;flex-direction:column;gap:3px">
+                    ${(samples[key]||[]).map(n=>`<div style="font-size:.69rem;color:${color};display:flex;align-items:baseline;gap:5px"><span style="width:5px;height:5px;border-radius:50%;background:${color};flex-shrink:0;margin-top:4px"></span><span>${n}</span></div>`).join('')}
+                  </div>
+                  <button onclick="setTierFilter('${key}',null);document.querySelectorAll('#indicators .filter-chips .chip').forEach(c=>{c.classList.toggle('active',c.onclick&&c.onclick.toString().includes('${key}'))});renderIndicators()" style="margin-top:4px;padding:5px 0;border:1px solid ${border};border-radius:7px;background:transparent;color:${color};font-size:.7rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s" onmouseenter="this.style.background='${color}15'" onmouseleave="this.style.background='transparent'">
+                    Filter to ${counts[key]||0} ${label.toLowerCase()} indicators →
+                  </button>
+                </div>`).join('');
+            }
+            document.addEventListener('DOMContentLoaded',buildTierPanel);
+          })();
+        </script>
       </div>
-      <div class="grid-3 mb-6">
-        <div class="card" style="padding:16px;text-align:center">
-          <div style="width:44px;height:44px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px"><i class="fa-solid fa-star" style="color:#16a34a"></i></div>
-          <div style="font-size:1.6rem;font-weight:700;font-family:'Playfair Display',serif">14</div>
-          <div style="font-size:.72rem;color:var(--text-3)">Headline Indicators</div>
+
+      <!-- ── GOAL COVERAGE BREAKDOWN ── -->
+      <div class="card mb-4" style="padding:16px 18px">
+        <div class="section-title mb-4"><i class="fa-solid fa-chart-bar" style="color:var(--sky-dim)"></i> Indicators by GBF Goal</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px" id="goal-ind-breakdown">
+          <!-- populated by JS -->
         </div>
-        <div class="card" style="padding:16px;text-align:center">
-          <div style="width:44px;height:44px;background:#dbeafe;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px"><i class="fa-solid fa-layer-group" style="color:#1e40af"></i></div>
-          <div style="font-size:1.6rem;font-weight:700;font-family:'Playfair Display',serif">6</div>
-          <div style="font-size:.72rem;color:var(--text-3)">Component Indicators</div>
-        </div>
-        <div class="card" style="padding:16px;text-align:center">
-          <div style="width:44px;height:44px;background:#f3e8ff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px"><i class="fa-solid fa-toggle-on" style="color:#6b21a8"></i></div>
-          <div style="font-size:1.6rem;font-weight:700;font-family:'Playfair Display',serif">2</div>
-          <div style="font-size:.72rem;color:var(--text-3)">Binary Indicators</div>
-        </div>
+        <script>
+          (function(){
+            function buildGoalBreakdown(){
+              if(typeof indicators==='undefined'||typeof TARGETS_DATA==='undefined') return setTimeout(buildGoalBreakdown,180);
+              const goalMap={};
+              TARGETS_DATA.forEach(t=>{goalMap['Target '+t.id]={goal:t.goal,goalColor:t.goalColor,title:t.title};});
+              const goals={A:{label:'Goal A · Reduce Threats',color:'#166534',bg:'#dcfce7',border:'#bbf7d0',targets:'1–4'},B:{label:'Goal B · Meet Needs',color:'#0369a1',bg:'#e0f2fe',border:'#bae6fd',targets:'5–8'},C:{label:'Goal C · Tools & Solutions',color:'#854d0e',bg:'#fef9c3',border:'#fde68a',targets:'9–12'},D:{label:'Goal D · Means of Impl.',color:'#6b21a8',bg:'#f3e8ff',border:'#e9d5ff',targets:'13–22'}};
+              const counts={A:{total:0,h:0,c:0,comp:0,b:0},B:{total:0,h:0,c:0,comp:0,b:0},C:{total:0,h:0,c:0,comp:0,b:0},D:{total:0,h:0,c:0,comp:0,b:0}};
+              indicators.forEach(i=>{
+                const gm=goalMap[i.nbsapTarget];
+                if(!gm) return;
+                const g=gm.goal;
+                if(!counts[g]) return;
+                counts[g].total++;
+                if(i.tier==='headline')counts[g].h++;
+                else if(i.tier==='component')counts[g].c++;
+                else if(i.tier==='complementary')counts[g].comp++;
+                else if(i.tier==='binary')counts[g].b++;
+              });
+              const el=document.getElementById('goal-ind-breakdown');
+              if(!el) return;
+              el.innerHTML=Object.entries(goals).map(([k,{label,color,bg,border,targets}])=>`
+                <div style="background:${bg};border:1px solid ${border};border-radius:10px;padding:13px">
+                  <div style="font-size:.68rem;font-weight:700;color:${color};font-family:'DM Mono',monospace;margin-bottom:8px">${label}</div>
+                  <div style="font-size:1.6rem;font-weight:700;font-family:'Playfair Display',serif;color:${color}">${counts[k].total}</div>
+                  <div style="font-size:.65rem;color:${color};opacity:.75;margin-bottom:8px">indicators · Targets ${targets}</div>
+                  <div style="display:flex;flex-direction:column;gap:3px">
+                    <div style="display:flex;justify-content:space-between;font-size:.65rem;color:${color}"><span>● Headline</span><span style="font-weight:700">${counts[k].h}</span></div>
+                    <div style="display:flex;justify-content:space-between;font-size:.65rem;color:${color}"><span>● Component</span><span style="font-weight:700">${counts[k].c}</span></div>
+                    <div style="display:flex;justify-content:space-between;font-size:.65rem;color:${color}"><span>● Complementary</span><span style="font-weight:700">${counts[k].comp}</span></div>
+                    <div style="display:flex;justify-content:space-between;font-size:.65px;color:${color}"><span>● Binary</span><span style="font-weight:700">${counts[k].b}</span></div>
+                  </div>
+                </div>`).join('');
+            }
+            document.addEventListener('DOMContentLoaded',buildGoalBreakdown);
+          })();
+        </script>
       </div>
+
+      <!-- ── FILTER BAR ── -->
       <div class="card mb-4" style="padding:14px 16px">
         <div class="filter-row">
-          <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="text" class="search-input" id="search-indicator" placeholder="Search indicators…" oninput="filterIndicators()" aria-label="Search indicators"></div>
+          <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input type="text" class="search-input" id="search-indicator" placeholder="Search all 79 indicators by name, target, or organisation…" oninput="filterIndicators()" aria-label="Search indicators"></div>
           <div class="filter-chips">
-            <div class="chip active" onclick="setTierFilter('all',this)">All</div>
-            <div class="chip" onclick="setTierFilter('headline',this)"><i class="fa-solid fa-star" style="font-size:.6rem;margin-right:3px"></i>Headline</div>
-            <div class="chip" onclick="setTierFilter('component',this)"><i class="fa-solid fa-puzzle-piece" style="font-size:.6rem;margin-right:3px"></i>Component</div>
-            <div class="chip" onclick="setTierFilter('complementary',this)"><i class="fa-solid fa-circle-info" style="font-size:.6rem;margin-right:3px"></i>Complementary</div>
-            <div class="chip" onclick="setTierFilter('binary',this)"><i class="fa-solid fa-toggle-on" style="font-size:.6rem;margin-right:3px"></i>Binary</div>
+            <div class="chip active" onclick="setTierFilter('all',this)">All <span id="chip-all-cnt" style="opacity:.7;font-size:.65rem"></span></div>
+            <div class="chip" onclick="setTierFilter('headline',this)" style="color:#166534;border-color:#bbf7d0"><i class="fa-solid fa-star" style="font-size:.6rem;margin-right:3px"></i>Headline</div>
+            <div class="chip" onclick="setTierFilter('component',this)" style="color:#1e40af;border-color:#bfdbfe"><i class="fa-solid fa-puzzle-piece" style="font-size:.6rem;margin-right:3px"></i>Component</div>
+            <div class="chip" onclick="setTierFilter('complementary',this)" style="color:#6b21a8;border-color:#e9d5ff"><i class="fa-solid fa-circle-info" style="font-size:.6rem;margin-right:3px"></i>Complementary</div>
+            <div class="chip" onclick="setTierFilter('binary',this)" style="color:#854d0e;border-color:#fde68a"><i class="fa-solid fa-toggle-on" style="font-size:.6rem;margin-right:3px"></i>Binary</div>
           </div>
           <select id="indicator-target-filter" onchange="filterIndicators()" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.78rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--surface);color:var(--text-1)">
-            <option value="">All Targets</option>
+            <option value="">All 22 Targets</option>
           </select>
+          <select id="indicator-goal-filter" onchange="filterByGoal()" style="border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.78rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--surface);color:var(--text-1)">
+            <option value="">All Goals</option>
+            <option value="A">Goal A — Reduce Threats</option>
+            <option value="B">Goal B — Meet Needs</option>
+            <option value="C">Goal C — Tools &amp; Solutions</option>
+            <option value="D">Goal D — Means of Impl.</option>
+          </select>
+          <button id="ind-group-btn" onclick="toggleGroupView()" style="padding:6px 13px;border:1px solid var(--border);border-radius:8px;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit;background:var(--surface);color:var(--text-2);display:flex;align-items:center;gap:5px;white-space:nowrap"><i class="fa-solid fa-sitemap"></i> Group by Target</button>
         </div>
       </div>
+
+      <!-- ── INDICATOR TABLE / GROUP VIEW ── -->
       <div class="card" style="padding:0">
-        <div style="padding:14px 16px;border-bottom:1px solid var(--border)">
-          <div class="section-title"><i class="fa-solid fa-list-check"></i> Complete List of 22 NBSAP Indicators</div>
+        <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+          <div class="section-title"><i class="fa-solid fa-list-check"></i> <span id="ind-table-title">All 79 NBSAP Indicators</span></div>
+          <span id="ind-result-count" style="font-size:.72rem;color:var(--text-3);font-family:'DM Mono',monospace"></span>
         </div>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead><tr><th>#</th><th>Indicator</th><th>Tier</th><th>NBSAP Target</th><th>Target 2030</th><th>Responsible</th><th>Progress</th></tr></thead>
-            <tbody id="indicators-table-body"></tbody>
-          </table>
+        <!-- TABLE VIEW -->
+        <div id="ind-table-view">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:48px">#</th>
+                  <th>Indicator Name</th>
+                  <th style="width:120px">Tier</th>
+                  <th style="width:110px">NBSAP Target</th>
+                  <th style="width:140px">Target 2030</th>
+                  <th>Responsible</th>
+                  <th style="width:120px">Progress</th>
+                </tr>
+              </thead>
+              <tbody id="indicators-table-body"></tbody>
+            </table>
+          </div>
         </div>
+        <!-- GROUP VIEW (hidden by default) -->
+        <div id="ind-group-view" style="display:none;padding:16px"></div>
       </div>
     </div>
 
@@ -2581,7 +2690,14 @@ function switchTab(id,el){
   if(panel)panel.classList.add('active');
   document.getElementById('page-title').textContent=TAB_TITLES[id]||id;
 
-  if(id==='indicators'){renderIndicators();initIndicatorTargetFilter();renderOrgSummary()}
+  if(id==='indicators'){
+    renderIndicators();
+    initIndicatorTargetFilter();
+    renderOrgSummary();
+    // update "All" chip count
+    const allChipCnt=document.getElementById('chip-all-cnt');
+    if(allChipCnt) allChipCnt.textContent='('+indicators.length+')';
+  }
   if(id==='map'){renderMap();renderDistrictList();renderProvinceChart()}
   if(id==='reporting-toolkit'){
     document.getElementById('toolkit-landing').style.display='block';
@@ -2606,40 +2722,160 @@ function switchTab(id,el){
 }
 
 // ─── INDICATORS TABLE ────────────────────────────────────
+let _indGroupView = false;
+
 function renderIndicators(){
-  const term=document.getElementById('search-indicator').value.toLowerCase();
+  const term=(document.getElementById('search-indicator')||{value:''}).value.toLowerCase();
   const targetFilter=document.getElementById('indicator-target-filter')?.value||'';
+  const goalFilter=document.getElementById('indicator-goal-filter')?.value||'';
+
+  // Build goal map
+  const goalMap={};
+  if(typeof TARGETS_DATA!=='undefined') TARGETS_DATA.forEach(t=>{goalMap['Target '+t.id]=t.goal;});
+
   const filtered=indicators.filter(i=>{
     const matchTier=currentTierFilter==='all'||i.tier===currentTierFilter;
     const matchTarget=!targetFilter||i.nbsapTarget===targetFilter;
-    const matchSearch=!term||i.name.toLowerCase().includes(term)||i.responsible.some(r=>r.toLowerCase().includes(term))||i.nbsapTarget.toLowerCase().includes(term);
-    return matchTier&&matchTarget&&matchSearch;
+    const matchGoal=!goalFilter||(goalMap[i.nbsapTarget]===goalFilter);
+    const matchSearch=!term||
+      i.name.toLowerCase().includes(term)||
+      i.definition.toLowerCase().includes(term)||
+      i.responsible.some(r=>r.toLowerCase().includes(term))||
+      i.nbsapTarget.toLowerCase().includes(term)||
+      (i.dataSource||'').toLowerCase().includes(term);
+    return matchTier&&matchTarget&&matchGoal&&matchSearch;
   });
+
+  // Update result count
+  const countEl=document.getElementById('ind-result-count');
+  if(countEl) countEl.textContent=`${filtered.length} of ${indicators.length} indicators`;
+  const titleEl=document.getElementById('ind-table-title');
+  if(titleEl) titleEl.textContent=filtered.length===indicators.length?`All ${indicators.length} NBSAP Indicators`:`${filtered.length} indicators matching filters`;
+
+  if(_indGroupView){
+    renderGroupView(filtered,goalMap);
+    return;
+  }
+
   const tbody=document.getElementById('indicators-table-body');
-  if(!filtered.length){tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-3)">No indicators match your filter.</td></tr>`;return}
+  if(!tbody) return;
+  if(!filtered.length){
+    tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-3)"><i class="fa-solid fa-search" style="font-size:1.5rem;display:block;margin-bottom:8px"></i>No indicators match your filters.</td></tr>`;
+    return;
+  }
 
   // Build target number → goal color map
   const targetColorMap={};
-  TARGETS_DATA.forEach(t=>{targetColorMap['Target '+t.id]=t.goalColor;});
+  if(typeof TARGETS_DATA!=='undefined') TARGETS_DATA.forEach(t=>{targetColorMap['Target '+t.id]=t.goalColor;});
+
+  const tierPillStyle={
+    headline:'background:#dcfce7;color:#166534',
+    component:'background:#dbeafe;color:#1e40af',
+    complementary:'background:#f3e8ff;color:#6b21a8',
+    binary:'background:#fef9c3;color:#854d0e'
+  };
 
   tbody.innerHTML=filtered.map(i=>{
     const gc=targetColorMap[i.nbsapTarget]||{bg:'#f1f5f9',text:'#475569'};
     const statusColor=i.status==='on-track'?'#10b981':i.status==='at-risk'?'#f59e0b':'#f43f5e';
-    const statusDot=`<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${statusColor};margin-right:5px;vertical-align:middle"></span>`;
-    return`<tr onclick="openModal(${i.id})" title="Click to view indicator detail">
-      <td style="font-weight:700;color:var(--text-3);font-family:'DM Mono',monospace">${String(i.id).padStart(2,'0')}</td>
-      <td style="font-weight:600;max-width:200px">${statusDot}${i.name}</td>
-      <td><span class="tier-pill tier-${i.tier}">${i.tier}</span></td>
+    const statusDot=`<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${statusColor};margin-right:5px;vertical-align:middle;flex-shrink:0"></span>`;
+    const tierStyle=tierPillStyle[i.tier]||tierPillStyle.component;
+    const tierIcon={headline:'fa-star',component:'fa-puzzle-piece',complementary:'fa-circle-info',binary:'fa-toggle-on'}[i.tier]||'fa-circle';
+    return`<tr onclick="openModal(${i.id})" title="Click to view full indicator detail" style="cursor:pointer">
+      <td style="font-weight:700;color:var(--text-3);font-family:'DM Mono',monospace;font-size:.72rem">${String(i.id).padStart(3,'0')}</td>
+      <td style="font-weight:600;max-width:220px"><div style="display:flex;align-items:flex-start;gap:5px">${statusDot}<span style="line-height:1.4">${i.name}</span></div></td>
+      <td><span style="${tierStyle};font-size:.62rem;padding:2px 8px;border-radius:9px;font-weight:700;font-family:'DM Mono',monospace;white-space:nowrap;display:inline-flex;align-items:center;gap:3px"><i class="fa-solid ${tierIcon}" style="font-size:.55rem"></i>${i.tier}</span></td>
       <td>
-        <span onclick="event.stopPropagation();jumpToTarget(${i.id})" title="View Target ${i.nbsapTarget.replace('Target ','')}" style="display:inline-flex;align-items:center;gap:4px;background:${gc.bg};color:${gc.text};font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:10px;cursor:pointer;font-family:'DM Mono',monospace;border:1px solid ${gc.text}22;transition:.15s" onmouseenter="this.style.opacity='.75'" onmouseleave="this.style.opacity='1'">
-          <i class="fa-solid fa-bullseye" style="font-size:.6rem"></i>${i.nbsapTarget}
+        <span onclick="event.stopPropagation();jumpToTarget(${i.id})" title="View Target ${i.nbsapTarget.replace('Target ','')}" style="display:inline-flex;align-items:center;gap:4px;background:${gc.bg};color:${gc.text};font-size:.66rem;font-weight:700;padding:3px 9px;border-radius:10px;cursor:pointer;font-family:'DM Mono',monospace;border:1px solid ${gc.text}22;transition:.15s;white-space:nowrap" onmouseenter="this.style.opacity='.75'" onmouseleave="this.style.opacity='1'">
+          <i class="fa-solid fa-bullseye" style="font-size:.58rem"></i>${i.nbsapTarget}
         </span>
       </td>
-      <td style="color:var(--text-2);font-size:.77rem;max-width:130px">${i.target}</td>
-      <td>${i.responsible.map((r,j)=>{const[bg,fg]=(i.orgColors[j]||'#e2e8f0:#475569').split(':');return`<span class="org-tag" style="background:${bg};color:${fg}">${r}</span>`}).join('')}</td>
+      <td style="color:var(--text-2);font-size:.75rem;max-width:140px;line-height:1.4">${i.target}</td>
+      <td style="max-width:180px">${i.responsible.map((r,j)=>{const[bg,fg]=(i.orgColors[j]||'#e2e8f0:#475569').split(':');return`<span class="org-tag" style="background:${bg};color:${fg};font-size:.62rem">${r}</span>`}).join('')}</td>
       <td><div class="inline-bar"><div class="mini-track"><div class="mini-fill" style="width:${i.progress}%;background:${statusColor}"></div></div><span style="font-size:.78rem;font-weight:700;color:${statusColor};font-family:'DM Mono',monospace">${i.progress}%</span></div></td>
     </tr>`;
   }).join('');
+}
+
+function renderGroupView(filtered, goalMap){
+  const gv=document.getElementById('ind-group-view');
+  if(!gv) return;
+  // Group by nbsapTarget
+  const groups={};
+  filtered.forEach(i=>{
+    if(!groups[i.nbsapTarget]) groups[i.nbsapTarget]=[];
+    groups[i.nbsapTarget].push(i);
+  });
+  const targetColorMap={};
+  if(typeof TARGETS_DATA!=='undefined') TARGETS_DATA.forEach(t=>{targetColorMap['Target '+t.id]=t.goalColor;});
+
+  const tierStyle={headline:'background:#dcfce7;color:#166634',component:'background:#dbeafe;color:#1e40af',complementary:'background:#f3e8ff;color:#6b21a8',binary:'background:#fef9c3;color:#854d0e'};
+  const tierIcon={headline:'fa-star',component:'fa-puzzle-piece',complementary:'fa-circle-info',binary:'fa-toggle-on'};
+
+  gv.innerHTML=Object.keys(groups).sort((a,b)=>{
+    const na=parseInt(a.replace('Target ',''));
+    const nb=parseInt(b.replace('Target ',''));
+    return na-nb;
+  }).map(tgt=>{
+    const inds=groups[tgt];
+    const gc=targetColorMap[tgt]||{bg:'#f1f5f9',text:'#475569'};
+    const tData=typeof TARGETS_DATA!=='undefined'?TARGETS_DATA.find(t=>'Target '+t.id===tgt):null;
+    const byTier={headline:[],component:[],complementary:[],binary:[]};
+    inds.forEach(i=>{const k=i.tier in byTier?i.tier:'component';byTier[k].push(i);});
+
+    const tierBlock=(key)=>{
+      if(!byTier[key].length) return '';
+      const ts=tierStyle[key]||tierStyle.component;
+      const ti=tierIcon[key]||'fa-circle';
+      return`<div style="margin-bottom:8px">
+        <span style="${ts};font-size:.6rem;padding:2px 9px;border-radius:8px;font-weight:700;font-family:'DM Mono',monospace;display:inline-flex;align-items:center;gap:4px;margin-bottom:6px">
+          <i class="fa-solid ${ti}" style="font-size:.55rem"></i>${key.toUpperCase()} (${byTier[key].length})
+        </span>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${byTier[key].map(i=>{
+            const sc=i.status==='on-track'?'#10b981':i.status==='at-risk'?'#f59e0b':'#f43f5e';
+            return`<div onclick="openModal(${i.id})" style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:.15s" onmouseenter="this.style.boxShadow='0 2px 8px rgba(0,0,0,.08)'" onmouseleave="this.style.boxShadow=''">
+              <span style="flex:1;font-size:.78rem;font-weight:600;color:var(--text-1)">${i.name}</span>
+              <div style="width:80px;height:5px;background:var(--surface-3);border-radius:3px;flex-shrink:0;overflow:hidden"><div style="height:100%;width:${i.progress}%;background:${sc};border-radius:3px"></div></div>
+              <span style="font-size:.7rem;font-weight:700;color:${sc};font-family:'DM Mono',monospace;width:32px;text-align:right;flex-shrink:0">${i.progress}%</span>
+              <span style="font-size:.62rem;padding:1px 7px;border-radius:8px;background:${sc}22;color:${sc};font-weight:700;font-family:'DM Mono',monospace;flex-shrink:0">${i.status}</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    };
+
+    return`<div style="margin-bottom:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;border-left:4px solid ${gc.text}">
+      <div style="padding:12px 16px;background:${gc.bg};display:flex;align-items:center;gap:12px">
+        <span style="width:32px;height:32px;border-radius:8px;background:${gc.text};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'DM Mono',monospace;font-size:.85rem;flex-shrink:0">${tgt.replace('Target ','')}</span>
+        <div>
+          <div style="font-weight:700;font-size:.85rem;color:${gc.text}">${tData?.title||tgt}</div>
+          <div style="font-size:.68rem;color:${gc.text};opacity:.75;margin-top:1px">${inds.length} indicators linked</div>
+        </div>
+        <button onclick="jumpToTarget(${inds[0]?.id})" style="margin-left:auto;padding:4px 12px;border-radius:7px;border:1px solid ${gc.text}44;background:transparent;color:${gc.text};font-size:.7rem;font-weight:600;cursor:pointer;font-family:inherit">View Target →</button>
+      </div>
+      <div style="padding:12px 14px">
+        ${tierBlock('headline')}${tierBlock('binary')}${tierBlock('component')}${tierBlock('complementary')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleGroupView(){
+  _indGroupView=!_indGroupView;
+  const btn=document.getElementById('ind-group-btn');
+  const tv=document.getElementById('ind-table-view');
+  const gv=document.getElementById('ind-group-view');
+  if(btn) btn.innerHTML=_indGroupView?'<i class="fa-solid fa-table"></i> Table View':'<i class="fa-solid fa-sitemap"></i> Group by Target';
+  if(tv) tv.style.display=_indGroupView?'none':'block';
+  if(gv) gv.style.display=_indGroupView?'block':'none';
+  renderIndicators();
+}
+
+let _indGoalFilter='';
+function filterByGoal(){
+  _indGoalFilter=(document.getElementById('indicator-goal-filter')||{value:''}).value;
+  renderIndicators();
 }
 
 // Populate target filter dropdown once
@@ -2680,9 +2916,7 @@ function setTierFilter(tier,el){
   if(el)el.classList.add('active');
   renderIndicators();
 }
-const filterIndicators=debounce(function _filterIndicators(){renderIndicators()},250);
-
-// ─── MODAL ────────────────────────────────────────────────
+const filterIndicators=debounce(function _filterIndicators(){renderIndicators()},200);
 function openModal(id){
   const i=indicators.find(x=>x.id===id);
   document.getElementById('modal-title').textContent=`#${i.id} – ${i.name}`;
@@ -3426,7 +3660,7 @@ function toolkitOpenTool(id){
   document.getElementById('toolkit-bottom-section').style.display='none';
   document.getElementById('toolkit-form-view').style.display='block';
   toolkitRenderForm();
-}   
+}
 
 function toolkitBackToLanding(){
   tkCurrentTool=null;
@@ -3659,7 +3893,7 @@ function toolkitRenderSubmissions(page){
           <thead><tr><th>Date</th><th>Status</th>${previewCols.map(f=>`<th>${f.label}</th>`).join('')}<th>Files</th><th></th></tr></thead>
           <tbody>
             ${tRows.map((r,ri)=>{
-               const globalRi=tkData.indexOf(r);
+              const globalRi=tkData.indexOf(r);
               const st=r.status||(r.submittedAt?'approved':'approved');
               const stHtml=st==='pending'
                 ?`<span class="status-pending" style="font-size:.6rem;padding:2px 6px">⏳ Pending</span>`
