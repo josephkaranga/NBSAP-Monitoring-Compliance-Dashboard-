@@ -4118,7 +4118,7 @@ function updateDashboard(){
   const atRiskCount=liveIndicators.filter(i=>i.status==='at-risk').length;
   const behindCount=liveIndicators.filter(i=>i.status==='behind').length;
   const onTrackPct=Math.round(onTrackCount/liveIndicators.length*100);
-  setText('dash-total-targets', liveIndicators.length);
+  setText('dash-total-targets', 22);
   setText('dash-targets-sub', `${onTrackPct}% on track · ${atRiskCount+behindCount} at risk`);
 
   // ── CARD 2: Data Submissions — count ALL submissions, not just approved ──
@@ -4226,7 +4226,7 @@ function resetDashboardMetrics(){
   // Card 1: re-compute from indicators (always live)
   const onTrackPct=Math.round(indicators.filter(i=>i.status==='on-track').length/indicators.length*100);
   const notOnTrack=indicators.filter(i=>i.status!=='on-track').length;
-  setText('dash-total-targets', indicators.length);
+  setText('dash-total-targets', 22);
   setText('dash-targets-sub', `${onTrackPct}% on track · ${notOnTrack} at risk`);
   // Card 2
   setText('dash-total-submissions', DASHBOARD_BASELINE.totalSubmissions.toLocaleString());
