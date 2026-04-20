@@ -3228,7 +3228,7 @@ function updateMapLegend(layer){
 function renderDistrictList(){
   const el=document.getElementById('district-list');
   const layer=document.getElementById('map-layer-sel')?.value||'submission';
-  const sorted=[...DISTRICT_DATA].sort((a,b)=>b.compliance-a.compliance).slice(0,10);
+  const sorted=[...DISTRICT_DATA].sort((a,b)=>b.compliance-a.compliance);
   el.innerHTML=sorted.map(d=>{
     const dot=d.status==='submitted'?'#10b981':d.status==='pending'?'#f59e0b':'#f43f5e';
     return`<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--surface-3)">
